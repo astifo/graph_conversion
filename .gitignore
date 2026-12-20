@@ -44,3 +44,18 @@ homogeneous_graph.json
 snapshots/
 *snapshot*
 
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.netrc
+*.tfstate*
+credentials.json
+.aws/
