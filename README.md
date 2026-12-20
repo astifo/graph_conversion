@@ -1,3 +1,5 @@
+<img src=".github/astifo/banner.svg" alt="GraphVerse · Astifo" width="100%">
+
 # GraphVerse: Host Forensics & Homogeneous Graph Conversion Engine
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0078D6?logo=windows)](https://microsoft.com)
@@ -335,10 +337,4 @@ This project is licensed under the MIT License.
 
 ---
 
-<div align="center">
-
-Made with 🤍 by **[Astifo (Rajesh)](https://github.com/astifo)**
-
-*GraphVerse: Windows Host Telemetry & GNN Homogeneous Graph Engine*
-
-</div>
+<p align="center"><a href="https://github.com/astifo"><img src=".github/astifo/signoff.svg" width="300" alt="Made with 🤍 by Astifo"></a></p>
