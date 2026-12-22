@@ -12,6 +12,41 @@ An end-to-end framework for capturing low-level Windows host execution states, s
 
 ---
 
+## Problem and scope
+
+Individual host records make it difficult to follow relationships between processes and connections. GraphVerse gives an authorized analyst a way to turn a Windows snapshot into a graph for visual review and downstream analysis.
+
+## Features, implementation and technology stack
+
+| Capability | Technology and source | Behavior |
+| --- | --- | --- |
+| Capture | C++ in src/main.cpp, process_collector.cpp and network_mapper.cpp | Produces a point-in-time view of processes and sockets. |
+| Preparation | organize_and_clean_telemetry.py | Organizes captured records into tables for graph construction. |
+| Graph conversion | pandas, NumPy and NetworkX in generate_homogeneous_graph.py | Connects entities in one graph and prepares graph outputs. |
+| Review | graphverse_hub.py and generated visualization | Coordinates stages and lets analysts inspect relationships. |
+
+### Workflow
+
+```mermaid
+flowchart LR
+    A["Authorized snapshot"] --> B["Structured tables"] --> C["Homogeneous graph"] --> D["Visual review"]
+```
+
+### Usage and verification
+
+Use the compilation and pipeline sections below. For a smoke check, start with a sanitized snapshot whose relationships you know. Compare one process and its expected connection across the source, tables and graph. Check that every edge references a known node.
+
+### Snapshot integrity
+
+The cleaner rewrites telemetry.json. Use a working copy and retain the original separately. Compare telemetry_graph_nodes.csv against the weighted edges before graph export. Treat process identifiers as snapshot-local. Repeated captures can reuse them.
+
+### Limitations and next steps
+
+A snapshot misses activity between captures. A process name or unusual memory region alone cannot establish malicious behavior. Treat snapshots and exported graphs as sensitive.
+
+Keep a small synthetic regression fixture with expected node and edge counts. Record platform and library versions with each comparison.
+
+
 ## 📌 Architecture & Workflow
 
 ```text
