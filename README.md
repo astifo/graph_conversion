@@ -1,4 +1,4 @@
-<img src=".github/astifo/banner.svg" alt="GraphVerse · Astifo" width="100%">
+<img src=".github/astifo/banner.svg" alt="GraphVerse · Astifo" title="Scout with the Astifo butterfly clasp" width="100%">
 
 # GraphVerse: Host Forensics & Homogeneous Graph Conversion Engine
 
